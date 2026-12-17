@@ -7,17 +7,24 @@
   <meta name="description" content="Cinevia spielt deine eigenen Filme, Blu-rays und DVDs in voller Qualität auf Apple TV, iPhone, iPad und Mac – von einem kleinen Server zu Hause. Open Source, ohne Konto und Abo.">
   <link rel="alternate" hreflang="en" href="https://cinevia-app.github.io/en/">
   <link rel="alternate" hreflang="de" href="https://cinevia-app.github.io/">
-  <link rel="icon" href="assets/bilder/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/bilder/favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/bilder/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/bilder/apple-touch-icon.png">
+  <meta name="theme-color" content="#111318">
   <link rel="stylesheet" href="assets/style.css">
   <meta property="og:title" content="Cinevia – Deine Filme gehören dir">
   <meta property="og:description" content="Eigene Filme in voller Qualität auf allen Apple-Geräten. Open Source, ohne Konto und Abo.">
-  <meta property="og:image" content="https://cinevia-app.github.io/assets/bilder/held.svg">
+  <meta property="og:image" content="https://cinevia-app.github.io/assets/bilder/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
 <header class="kopf">
   <div class="huelle">
-    <a class="marke" href="./">Cine<span>via</span></a>
+    <a class="marke" href="./"><img src="assets/bilder/logo.png" width="36" height="36" alt="">Cinevia</a>
     <nav aria-label="Hauptnavigation">
       <ul>
         <li><a href="#installieren">Installieren</a></li>
@@ -32,6 +39,7 @@
 
 <main id="inhalt">
   <div class="huelle held">
+    <img class="held-logo" src="assets/bilder/logo.png" width="96" height="96" alt="">
     <h1>Deine Filme gehören dir.</h1>
     <p class="unter">Cinevia bringt die Filme, Blu-rays und DVDs, die du gekauft hast, in voller Qualität auf
       Apple&nbsp;TV, iPhone, iPad und Mac. Von einem kleinen Server bei dir zu Hause. Kein Konto, kein Abo,
@@ -42,8 +50,7 @@
       <a class="knopf leer" href="#installieren">Server installieren</a>
       <a class="knopf leer" href="https://github.com/cinevia-app">Quellcode</a>
     </div>
-    <!-- BILD: Hero 1600×800, Apple-TV-Bibliothek mit erfundenen Titeln, keine Studio-Poster -->
-    <figure class="bild-platzhalter"><img src="assets/bilder/held.svg" width="1600" height="800" alt="Cinevia auf dem Apple TV (Platzhalter)"></figure>
+    <figure class="held-bild"><img src="assets/bilder/geraete-de.jpg" width="1600" height="900" alt="Cinevia auf Apple TV, Mac, iPad und iPhone mit Demo-Titeln" fetchpriority="high"></figure>
   </div>
 
   <section aria-labelledby="warum">
@@ -63,12 +70,13 @@
   <section aria-labelledby="bilder">
     <div class="huelle">
       <h2 id="bilder">So sieht es aus</h2>
-      <!-- BILD: Bildschirmfotos aus dem Demo-Modus (erfundene Titel), je Plattform eines -->
       <div class="bilder">
-        <figure><img src="assets/bilder/apple-tv.svg" width="1920" height="1080" alt="Bibliothek auf dem Apple TV (Platzhalter)" loading="lazy"><figcaption>Apple TV</figcaption></figure>
-        <figure><img src="assets/bilder/mac.svg" width="1440" height="900" alt="Serie auf dem Mac (Platzhalter)" loading="lazy"><figcaption>Mac</figcaption></figure>
-        <figure><img src="assets/bilder/iphone.svg" width="660" height="1434" alt="Filmdetail auf dem iPhone (Platzhalter)" loading="lazy"><figcaption>iPhone</figcaption></figure>
+        <figure class="f-tv"><img src="assets/bilder/tvos-film-de.jpg" width="960" height="540" alt="Filmdetail auf dem Apple TV: Version, Tonspuren, Untertitel" loading="lazy"><figcaption>Apple TV</figcaption></figure>
+        <figure class="f-mac"><img src="assets/bilder/macos-bibliothek-de.jpg" width="960" height="600" alt="Mediathek auf dem Mac" loading="lazy"><figcaption>Mac</figcaption></figure>
+        <figure class="f-ipad"><img src="assets/bilder/ipad-bibliothek-de.jpg" width="540" height="720" alt="Mediathek auf dem iPad" loading="lazy"><figcaption>iPad</figcaption></figure>
+        <figure class="f-iphone"><img src="assets/bilder/iphone-start-de.jpg" width="360" height="782" alt="Startseite auf dem iPhone" loading="lazy"><figcaption>iPhone</figcaption></figure>
       </div>
+      <p class="hinweis">Bildschirmfotos aus dem Demo-Modus der App: alle Titel sind erfunden.</p>
     </div>
   </section>
 
