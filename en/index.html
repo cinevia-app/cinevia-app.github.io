@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinevia – Your films belong to you</title>
+  <meta name="description" content="Cinevia plays the films, Blu-rays and DVDs you own in full quality on Apple TV, iPhone, iPad and Mac, from a small server at home. Open source, no account, no subscription.">
+  <link rel="alternate" hreflang="de" href="https://cinevia-app.github.io/">
+  <link rel="alternate" hreflang="en" href="https://cinevia-app.github.io/en/">
+  <link rel="icon" href="../assets/bilder/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <meta property="og:title" content="Cinevia – Your films belong to you">
+  <meta property="og:description" content="Your own films in full quality on every Apple device. Open source, no account, no subscription.">
+  <meta property="og:image" content="https://cinevia-app.github.io/assets/bilder/held.svg">
+</head>
+<body>
+<a class="sprung" href="#content">Skip to content</a>
+<header class="kopf">
+  <div class="huelle">
+    <a class="marke" href="./">Cine<span>via</span></a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="https://juergenkoller.software/en/cinevia/support/">Support</a></li>
+        <li><a href="https://github.com/cinevia-app">GitHub</a></li>
+        <li><a href="../" hreflang="de" lang="de">Deutsch</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+  <div class="huelle held">
+    <h1>Your films belong to you.</h1>
+    <p class="unter">Cinevia brings the films, Blu-rays and DVDs you bought to Apple&nbsp;TV, iPhone, iPad and
+      Mac in full quality, from a small server in your home. No account, no subscription, no ads. Open source.</p>
+    <div class="knoepfe">
+      <!-- APP-STORE-LINK: https://apps.apple.com/app/id6846833034 after approval -->
+      <a class="knopf voll" href="#app-store">App Store · 4.99&nbsp;€</a>
+      <a class="knopf leer" href="#install">Install the server</a>
+      <a class="knopf leer" href="https://github.com/cinevia-app">Source code</a>
+    </div>
+    <!-- BILD: Hero 1600×800, Apple TV library with invented titles, no studio posters -->
+    <figure class="bild-platzhalter"><img src="../assets/bilder/held.svg" width="1600" height="800" alt="Cinevia on Apple TV (placeholder)"></figure>
+  </div>
+
+  <section aria-labelledby="why">
+    <div class="huelle">
+      <h2 id="why">Why an archive of your own?</h2>
+      <div class="raster">
+        <div class="karte"><h3>Own, don't rent</h3><p>What streaming calls "bought" is a licence. Your discs and your archive ask nobody for permission.</p></div>
+        <div class="karte"><h3>Full quality</h3><p>The disc's bit rate, lossless audio, HDR and Dolby Vision. Cinevia never transcodes.</p></div>
+        <div class="karte"><h3>No internet needed</h3><p>Works at home, in a holiday cottage, in a camper van. A Raspberry Pi delivers the bytes, the Apple TV makes the picture.</p></div>
+        <div class="karte"><h3>Only your choice</h3><p>No recommendation algorithms, no filler, no ads. Your shelf, only nicer.</p></div>
+        <div class="karte"><h3>Disc images just work</h3><p>.iso and .img (UDF 2.50), Blu-ray and DVD folders, MKV, MP4: titles, chapters, every audio and subtitle track.</p></div>
+        <div class="karte"><h3>Open</h3><p>Server, protocol and apps under Apache-2.0. Anyone can build, check or write their own client.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="looks">
+    <div class="huelle">
+      <h2 id="looks">What it looks like</h2>
+      <div class="bilder">
+        <figure><img src="../assets/bilder/apple-tv.svg" width="1920" height="1080" alt="Library on Apple TV (placeholder)" loading="lazy"><figcaption>Apple TV</figcaption></figure>
+        <figure><img src="../assets/bilder/mac.svg" width="1440" height="900" alt="Series on the Mac (placeholder)" loading="lazy"><figcaption>Mac</figcaption></figure>
+        <figure><img src="../assets/bilder/iphone.svg" width="660" height="1434" alt="Film details on iPhone (placeholder)" loading="lazy"><figcaption>iPhone</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="install">
+    <div class="huelle">
+      <h2 id="install">Three steps</h2>
+      <ol class="schritte">
+        <li>
+          <h3>Install the server</h3>
+          <p>Raspberry Pi (64-bit), Debian or Ubuntu, on the machine with your films:</p>
+<pre><code>curl -fsSLO https://github.com/cinevia-app/cinevia/releases/latest/download/install.sh
+curl -fsSLO https://github.com/cinevia-app/cinevia/releases/latest/download/SHA256SUMS
+sha256sum --ignore-missing -c SHA256SUMS &amp;&amp; sudo bash install.sh</code></pre>
+          <p class="hinweis">Docker, .deb and all details: <a href="https://github.com/cinevia-app/cinevia/blob/main/docs/installation.md">installation guide</a>.</p>
+        </li>
+        <li id="app-store">
+          <h3>Get the app</h3>
+          <p>Cinevia in the App Store for 4.99&nbsp;€: one purchase for Apple&nbsp;TV, iPhone, iPad and Mac, no subscription, no in-app purchases.
+            <!-- APP-STORE-LINK --> <em>(Link follows with the release.)</em>
+            Or <a href="https://github.com/cinevia-app/cinevia-apple#build-it-yourself">build it yourself</a> with Xcode and a free Apple account.</p>
+        </li>
+        <li>
+          <h3>Pair and watch</h3>
+          <p>The app finds the server in your network. The server shows the six-digit code at <code>https://&lt;host&gt;:8443/web/#/kopplung</code> or with <code>sudo cinevia-server kopplung</code> – enter it, done. <a href="https://juergenkoller.software/en/cinevia/support/#koppeln">How it works</a>.</p>
+        </li>
+      </ol>
+      <p class="hinweis" style="margin-top:1.25rem">Prefer some help? Tell your AI assistant: <em>"Install Cinevia on my Raspberry Pi."</em>
+        Even before the installation, the local MCP server <a href="https://github.com/cinevia-app/cinevia-setup">cinevia-setup</a> helps (<code>npx -y github:cinevia-app/cinevia-setup</code>); the <a href="https://github.com/cinevia-app/cinevia/blob/main/AGENTS.md">guide for assistants</a> is part of the project. Step by step without AI: <a href="https://juergenkoller.software/en/cinevia/support/#server">setting up the server</a>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="mcp">
+    <div class="huelle">
+      <h2 id="mcp">Help when you want it</h2>
+      <div class="raster">
+        <div class="karte"><h3>Installation</h3><p>The local MCP server <a href="https://github.com/cinevia-app/cinevia-setup">cinevia-setup</a> walks your assistant through Pi, disks, service and pairing, and asks before every change.</p></div>
+        <div class="karte"><h3>Getting started</h3><p>The prompt <code>cinevia_einfuehrung</code> explains Cinevia and what to do next on your server; help texts are available as MCP resources.</p></div>
+        <div class="karte"><h3>Operation</h3><p>"Is my archive running?" – the <code>diagnose</code> tool checks service, disks, network and recent errors.</p></div>
+        <div class="karte"><h3>Bug reports</h3><p><code>bericht_erstellen</code> writes a report without paths, titles or keys. You read it before it goes anywhere.</p></div>
+        <div class="karte"><h3>Contributing</h3><p>Guides for assistants and people, tests as guard rails. Contributions are welcome, tested ones.</p></div>
+      </div>
+      <p class="hinweis" style="margin-top:1rem">Without an assistant everything works just the same. And the film stays bit for bit what is on your disc.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq">
+    <div class="huelle text">
+      <h2 id="faq">Frequently asked questions</h2>
+      <details><summary>Do I need a server?</summary>
+        <p>Yes, a small one: a Raspberry Pi 4 or 5 (64-bit) with a disk, a NAS with Docker or any Linux machine. The server only delivers files and never transcodes, so little power is enough. Without a server the app shows a demo with invented titles.</p></details>
+      <details><summary>Why does the app cost money if it is open source?</summary>
+        <p>You pay for convenience, not for freedom. The App Store version installs and updates itself on all your devices, one purchase for Apple TV, iPhone, iPad and Mac. Anyone can build it themselves with Xcode. Buying it funds the development.</p></details>
+      <details><summary>Which devices are supported?</summary>
+        <p>Apple TV with tvOS 18, iPhone and iPad with iOS/iPadOS 18, Mac with macOS 15 or later. Recommended for 4K and Dolby Vision: Apple TV 4K, 2nd generation or newer.</p></details>
+      <details><summary>Can Cinevia decrypt discs?</summary>
+        <p>No. Cinevia plays files you already have and contains no keys. How to get from the shelf to the archive, and what the law says in some countries, is described in the separate project <a href="https://github.com/cinevia-app/cinevia-sichern">cinevia-sichern</a>. Whether you do it is your decision.</p></details>
+      <details><summary>Does Cinevia collect data?</summary>
+        <p>No. The app collects no data, has no analytics, no ads and no account. It only talks to your own server. Details: <a href="privacy/">privacy</a>.</p></details>
+      <details><summary>Do I have to use AI?</summary>
+        <p>No. MCP is an offer for everyone who wants to connect an assistant. Everything works without.</p></details>
+      <details><summary>What about Plex, Jellyfin, Infuse, Kodi?</summary>
+        <p>All good projects with their own strengths. Cinevia is for people who want their discs on Apple TV in full quality without conversion, matching they can check and correct, and everything open.</p></details>
+      <details><summary>How can I contribute?</summary>
+        <p>Report bugs, share ideas, contribute code or write your own client: <a href="https://github.com/cinevia-app/cinevia/blob/main/CONTRIBUTING.md">CONTRIBUTING</a>. Questions are welcome in the <a href="https://github.com/cinevia-app/cinevia/discussions">Discussions</a>.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss">
+  <div class="huelle">
+    <span>© 2026 Jürgen Koller Software GmbH · Apache-2.0</span>
+    <span><a href="https://juergenkoller.software/en/cinevia/support/">Support</a> · <a href="privacy/">Privacy</a> · <a href="https://juergenkoller.software">Imprint</a> · <a href="../" hreflang="de">Deutsch</a></span>
+  </div>
+</footer>
+</body>
+</html>

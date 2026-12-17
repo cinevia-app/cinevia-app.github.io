@@ -1,0 +1,49 @@
+# Veroeffentlicht die statische Website mit GitHub Pages (Quelle: dieser Zweig, ohne Bau-Schritt).
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check internal links
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          fehler = []
+          for wurzel, _, dateien in os.walk("."):
+              if "/." in wurzel: continue
+              for d in dateien:
+                  if not d.endswith(".html"): continue
+                  p = os.path.join(wurzel, d)
+                  for ziel in re.findall(r'(?:href|src)="([^"#]+)', open(p, encoding="utf-8").read()):
+                      if ":" in ziel: continue   # extern, mailto
+                      if ziel.startswith("/"): ziel_p = "." + ziel
+                      else: ziel_p = os.path.normpath(os.path.join(wurzel, ziel))
+                      if ziel_p.endswith("/") or os.path.isdir(ziel_p): ziel_p = os.path.join(ziel_p, "index.html")
+                      if not os.path.exists(ziel_p): fehler.append(f"{p}: {ziel}")
+          print("\n".join(fehler) or "links ok"); sys.exit(1 if fehler else 0)
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
