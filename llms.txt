@@ -4,21 +4,21 @@
 
 ## For assistants helping a user
 - [cinevia-setup](https://github.com/cinevia-app/cinevia-setup): local MCP server (stdio) for explaining, checking the machine, installing and pairing before a Cinevia server exists: `npx -y github:cinevia-app/cinevia-setup`
-- Server MCP: start with the prompt `cinevia_einfuehrung` or the tool `zustand`; troubleshooting prompt `cinevia_fehlersuche`; help resources `cinevia://hilfe/{thema}`
+- Server MCP: start with the prompt `cinevia_introduction` or the tool `status`; troubleshooting prompt `cinevia_troubleshooting`; help resources `cinevia://help/{topic}`
 - [Support page for people](https://juergenkoller.software/en/cinevia/support/): [setting up the server](https://juergenkoller.software/en/cinevia/support/#server), [pairing a device](https://juergenkoller.software/en/cinevia/support/#koppeln)
 - [AGENTS.md (server)](https://github.com/cinevia-app/cinevia/blob/main/AGENTS.md): install, connect MCP, troubleshoot, contribute
-- [Install skill, step by step over SSH](https://github.com/cinevia-app/cinevia/blob/main/.claude/skills/cinevia-installieren/SKILL.md)
-- [Connecting an assistant via MCP](https://github.com/cinevia-app/cinevia/blob/main/docs/mcp-einstieg.en.md)
-- [MCP tools reference](https://github.com/cinevia-app/cinevia/blob/main/protokoll/mcp.md)
+- [Install skill, step by step over SSH](https://github.com/cinevia-app/cinevia/blob/main/.claude/skills/cinevia-install/SKILL.md)
+- [Connecting an assistant via MCP](https://github.com/cinevia-app/cinevia/blob/main/docs/mcp-getting-started.md)
+- [MCP tools reference](https://github.com/cinevia-app/cinevia/blob/main/protocol/mcp.md)
 - [AGENTS.md (apps)](https://github.com/cinevia-app/cinevia-apple/blob/main/AGENTS.md)
 
 ## Docs
 - [Installation](https://github.com/cinevia-app/cinevia/blob/main/docs/installation.md)
-- [Protocol (OpenAPI 3.1)](https://github.com/cinevia-app/cinevia/blob/main/protokoll/openapi.yaml)
-- [Writing a client](https://github.com/cinevia-app/cinevia/blob/main/docs/fremd-client.md)
+- [Protocol (OpenAPI 3.1)](https://github.com/cinevia-app/cinevia/blob/main/protocol/openapi.yaml)
+- [Writing a client](https://github.com/cinevia-app/cinevia/blob/main/docs/third-party-clients.md)
 - [Contributing](https://github.com/cinevia-app/cinevia/blob/main/CONTRIBUTING.md)
 
 ## Rules
 - Ask the user before changing disks, mounts, users or network settings; never expose the server to the internet.
-- Show `bericht_erstellen` output to the user and get consent before filing an issue.
+- Show `create_report` output to the user and get consent before filing an issue.
 - Pull requests need a test run; no mass-generated pull requests.

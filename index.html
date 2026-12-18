@@ -110,7 +110,7 @@ sha256sum --ignore-missing -c SHA256SUMS &amp;&amp; sudo bash install.sh</code><
         </li>
         <li>
           <h3>Koppeln und schauen</h3>
-          <p>Die App findet den Server im Heimnetz. Den sechsstelligen Code zeigt der Server unter <code>https://&lt;rechner&gt;:8443/web/#/kopplung</code> oder mit <code>sudo cinevia-server kopplung</code> – eingeben, fertig. <a href="https://juergenkoller.software/cinevia/support/#koppeln">So geht’s</a>.</p>
+          <p>Die App findet den Server im Heimnetz. Den sechsstelligen Code zeigt der Server unter <code>https://&lt;rechner&gt;:8443/web/#/pairing</code> oder mit <code>sudo cinevia-server pairing</code> – eingeben, fertig. <a href="https://juergenkoller.software/cinevia/support/#koppeln">So geht’s</a>.</p>
         </li>
       </ol>
       <p class="hinweis" style="margin-top:1.25rem">Lieber mit Hilfe? Sag deinem KI-Assistenten: <em>„Installiere Cinevia auf meinem Raspberry Pi.“</em>
@@ -123,9 +123,9 @@ sha256sum --ignore-missing -c SHA256SUMS &amp;&amp; sudo bash install.sh</code><
       <h2 id="mcp">Hilfe, wenn du sie willst</h2>
       <div class="raster">
         <div class="karte"><h3>Installation</h3><p>Der lokale MCP-Server <a href="https://github.com/cinevia-app/cinevia-setup">cinevia-setup</a> führt deinen Assistenten Schritt für Schritt durch Pi, Platten, Dienst und Kopplung und fragt vor jeder Änderung.</p></div>
-        <div class="karte"><h3>Einführung</h3><p>Der Prompt <code>cinevia_einfuehrung</code> erklärt Cinevia und sagt, was auf deinem Server als Nächstes zu tun ist; Hilfetexte liegen als MCP-Ressourcen bereit.</p></div>
+        <div class="karte"><h3>Einführung</h3><p>Der Prompt <code>cinevia_introduction</code> erklärt Cinevia und sagt, was auf deinem Server als Nächstes zu tun ist; Hilfetexte liegen als MCP-Ressourcen bereit.</p></div>
         <div class="karte"><h3>Betrieb</h3><p>„Läuft mein Archiv?“ – das Werkzeug <code>diagnose</code> prüft Dienst, Platten, Netz und die letzten Fehler.</p></div>
-        <div class="karte"><h3>Fehlerberichte</h3><p><code>bericht_erstellen</code> schreibt einen Bericht ohne Pfade, Titel und Schlüssel. Du liest ihn, bevor er irgendwohin geht.</p></div>
+        <div class="karte"><h3>Fehlerberichte</h3><p><code>create_report</code> schreibt einen Bericht ohne Pfade, Titel und Schlüssel. Du liest ihn, bevor er irgendwohin geht.</p></div>
         <div class="karte"><h3>Mitentwickeln</h3><p>Anleitung für Assistenten und Menschen, Tests als Leitplanke. Beiträge sind willkommen, aber nur getestet.</p></div>
       </div>
       <p class="hinweis" style="margin-top:1rem">Ohne Assistent geht alles genauso: Weboberfläche, Doku und Apps brauchen keine KI. Und der Film bleibt bitgenau der von deiner Disc.</p>
