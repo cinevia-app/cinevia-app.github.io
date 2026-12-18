@@ -1,6 +1,6 @@
 # Cinevia
 
-> Open media server for Raspberry Pi and Linux plus apps for Apple TV, iPhone, iPad and Mac. Plays the films, Blu-ray and DVD backups a person owns, unchanged and in full quality. No account, no subscription, no data collection. Apache-2.0. Speaks MCP so assistants can help with installation, operation, bug reports and development.
+> Open media server for Raspberry Pi and Linux plus apps for Apple TV (tvOS 18), iPhone (iOS 18), iPad (iPadOS 18) and Mac (macOS 15). Plays the films, Blu-ray and DVD backups a person owns, unchanged and in full quality. No account, no subscription, no data collection. Apache-2.0. Speaks MCP so assistants can help with installation, operation, bug reports and development.
 
 ## For assistants helping a user
 - [cinevia-setup](https://github.com/cinevia-app/cinevia-setup): local MCP server (stdio) for explaining, checking the machine, installing and pairing before a Cinevia server exists: `npx -y github:cinevia-app/cinevia-setup`
