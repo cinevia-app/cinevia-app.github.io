@@ -29,6 +29,7 @@
       <ul>
         <li><a href="#install">Install</a></li>
         <li><a href="#faq">FAQ</a></li>
+        <li><a href="help/">Help</a></li>
         <li><a href="https://juergenkoller.software/en/cinevia/support/">Support</a></li>
         <li><a href="https://github.com/cinevia-app">GitHub</a></li>
         <li><a href="../" hreflang="de" lang="de">Deutsch</a></li>
@@ -64,10 +65,10 @@
       <h2 id="why">Why an archive of your own?</h2>
       <div class="raster">
         <div class="karte"><h3>Own, don't rent</h3><p>What streaming calls "bought" is a licence. Your discs and your archive ask nobody for permission.</p></div>
-        <div class="karte"><h3>Full quality</h3><p>The disc's bit rate, lossless audio, HDR and Dolby Vision. Cinevia never transcodes.</p></div>
+        <div class="karte"><h3>Full quality</h3><p>The disc's bit rate, HDR and Dolby Vision. The server never transcodes while you watch; only DVDs for Apple TV and iPhone and some audio formats get a suitable copy once.</p></div>
         <div class="karte"><h3>No internet needed</h3><p>Works at home, in a holiday cottage, in a camper van. A Raspberry Pi delivers the bytes, the Apple TV makes the picture.</p></div>
         <div class="karte"><h3>Only your choice</h3><p>No recommendation algorithms, no filler, no ads. Your shelf, only nicer.</p></div>
-        <div class="karte"><h3>Disc images just work</h3><p>.iso and .img (UDF 2.50), Blu-ray and DVD folders, MKV, MP4: titles, chapters, every audio and subtitle track.</p></div>
+        <div class="karte"><h3>Disc images just work</h3><p>.iso and .img (UDF 2.50) of DVD, Blu-ray, 4K UHD and HD DVD, MKV, MP4: main film or episodes, chapters, audio and subtitle tracks.</p></div>
         <div class="karte"><h3>Open</h3><p>Server, protocol and apps under Apache-2.0. Anyone can build, check or write their own client.</p></div>
       </div>
     </div>
@@ -121,7 +122,7 @@ sha256sum --ignore-missing -c SHA256SUMS &amp;&amp; sudo bash install.sh</code><
         <div class="karte"><h3>Installation</h3><p>The local MCP server <a href="https://github.com/cinevia-app/cinevia-setup">cinevia-setup</a> walks your assistant through Pi, disks, service and pairing, and asks before every change.</p></div>
         <div class="karte"><h3>Getting started</h3><p>The prompt <code>cinevia_introduction</code> explains Cinevia and what to do next on your server; help texts are available as MCP resources.</p></div>
         <div class="karte"><h3>Operation</h3><p>"Is my archive running?" – the <code>diagnose</code> tool checks service, disks, network and recent errors.</p></div>
-        <div class="karte"><h3>Bug reports</h3><p><code>create_report</code> writes a report without paths, titles or keys. You read it before it goes anywhere.</p></div>
+        <div class="karte"><h3>Bug reports</h3><p><code>create_report</code> writes a report without keys, names or addresses. You read it before it goes anywhere.</p></div>
         <div class="karte"><h3>Contributing</h3><p>Guides for assistants and people, tests as guard rails. Contributions are welcome, tested ones.</p></div>
       </div>
       <p class="hinweis" style="margin-top:1rem">Without an assistant everything works just the same. And the film stays bit for bit what is on your disc.</p>

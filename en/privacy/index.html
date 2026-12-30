@@ -69,6 +69,29 @@
     whether a new version is available. These requests come from your server; the privacy policies of those
     services apply to them.</p>
 
+  <h2>Checking access from the internet</h2>
+  <p>If you switch on watching away from home and press "Test access" in your server's web interface, your server
+    asks our service <code>reach.juergenkoller.software</code> whether it can be reached. The service, on our own
+    machine in Germany, uses your network address, the port and your server's public key for this one test and
+    stores none of it. It runs only when you press the button, and the server's setting <code>awayCheck</code>
+    switches it off. The films themselves always travel directly between your home and your device, never through us
+    (Art. 6(1)(b) GDPR).</p>
+
+  <h2>Cinevia Help for assistants</h2>
+  <p>If you add our public help <code>cinevia-help</code> to an AI assistant, the assistant sends us the question it
+    looks up. The service runs on our own machine in Germany.</p>
+  <ul>
+    <li><strong>Questions</strong> are answered and forgotten: no log, no analytics, no cookies, no profile.</li>
+    <li><strong>Network address:</strong> against abuse we keep it shortened and in memory only, for one day at most
+      (Art. 6(1)(f) GDPR). With many assistants it is the provider's address, not yours.</li>
+    <li><strong>Feedback</strong> is stored only if you agree to send it: the text you saw before, kind and part concerned,
+      versions, language, day, a receipt number, and a contact if you give one. We use it only to improve Cinevia and to
+      answer you, share it with nobody, and delete it when it is dealt with, at the latest after twelve months. With the
+      receipt number you can ask us to delete it earlier (Art. 6(1)(a) and (f) GDPR).</li>
+    <li><strong>Your assistant</strong> is a service of its provider; the provider's privacy policy applies to your
+      conversation with it.</li>
+  </ul>
+
   <h2>This website</h2>
   <p>This website is hosted on GitHub Pages (GitHub, Inc., USA). When you visit it, GitHub processes technically
     necessary data such as your IP address in server logs to deliver the page and protect it against attacks;
@@ -77,8 +100,8 @@
 
   <h2>GitHub project</h2>
   <p>Issues, discussions and contributions on GitHub are public and processed by GitHub under its terms. Please
-    do not include private data; the <code>create_report</code> tool deliberately leaves out paths, film
-    titles and keys.</p>
+    do not include private data; the <code>create_report</code> tool leaves out keys, user names and addresses, but
+    film titles or folders can be in it, so read the report before you publish it.</p>
 
   <h2>Contact by e-mail</h2>
   <p>If you write to us, we use your details only to answer your request and delete them when they are no longer
