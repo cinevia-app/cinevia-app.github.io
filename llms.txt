@@ -4,7 +4,7 @@
 
 ## For assistants helping a user
 - [cinevia-setup](https://github.com/cinevia-app/cinevia-setup): local MCP server (stdio) for explaining, checking the machine, installing and pairing before a Cinevia server exists: `npx -y github:cinevia-app/cinevia-setup`
-- Server MCP: start with the prompt `cinevia_introduction` or the tool `status`; troubleshooting prompt `cinevia_troubleshooting`; help resources `cinevia://help/{topic}`
+- Server MCP: start with the prompt `cinevia_introduction` or the tool `status`; troubleshooting prompt `cinevia_troubleshooting`; instructions: tool `help` (also resources `cinevia://help/{topic}`)
 - [Support page for people](https://juergenkoller.software/en/cinevia/support/): [setting up the server](https://juergenkoller.software/en/cinevia/support/#server), [pairing a device](https://juergenkoller.software/en/cinevia/support/#koppeln)
 - [AGENTS.md (server)](https://github.com/cinevia-app/cinevia/blob/main/AGENTS.md): install, connect MCP, troubleshoot, contribute
 - [Install skill, step by step over SSH](https://github.com/cinevia-app/cinevia/blob/main/.claude/skills/cinevia-install/SKILL.md)
@@ -14,11 +14,13 @@
 
 ## Docs
 - [Installation](https://github.com/cinevia-app/cinevia/blob/main/docs/installation.md)
+- [Watching away from home](https://github.com/cinevia-app/cinevia/blob/main/docs/remote-access.md)
+- [Backing up DVD, Blu-ray, 4K UHD and HD DVD discs](https://github.com/cinevia-app/cinevia-sichern): one chapter per kind of disc, tools for macOS and Linux
 - [Protocol (OpenAPI 3.1)](https://github.com/cinevia-app/cinevia/blob/main/protocol/openapi.yaml)
 - [Writing a client](https://github.com/cinevia-app/cinevia/blob/main/docs/third-party-clients.md)
 - [Contributing](https://github.com/cinevia-app/cinevia/blob/main/CONTRIBUTING.md)
 
 ## Rules
-- Ask the user before changing disks, mounts, users or network settings; never expose the server to the internet.
+- Ask the user before changing disks, mounts, users or network settings; never forward the normal port 8443 to the internet. Watching away from home (server 2.2.0 or newer) uses a separate port that the user switches on: [guide](https://github.com/cinevia-app/cinevia/blob/main/docs/remote-access.md).
 - Show `create_report` output to the user and get consent before filing an issue.
 - Pull requests need a test run; no mass-generated pull requests.
