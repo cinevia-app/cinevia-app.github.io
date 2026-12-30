@@ -8,6 +8,7 @@ no build step, no scripts, no cookies, no external resources. Published with Git
 |---|---|---|
 | Home | `/` | `/en/` |
 | Privacy policy (App Store Connect) | `/datenschutz/` | `/en/privacy/` |
+| Terms of use for the public help | `/hilfe/bedingungen/` | `/en/help/terms/` |
 | Support | `/support/` → <https://juergenkoller.software/cinevia/support/> | `/en/support/` → <https://juergenkoller.software/en/cinevia/support/> |
 | For assistants | `/llms.txt` | |
 
