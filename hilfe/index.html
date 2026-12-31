@@ -76,6 +76,20 @@
 <details id="why-not-streaming"><summary>Wozu, wenn ich Netflix habe?</summary>
 <p>Ein Streamingdienst vermietet dir eine wechselnde Auswahl. Cinevia spielt, was dir gehört: Ein Film verschwindet nicht, wenn eine Lizenz endet, er läuft ohne Internet, in der Bild- und Tonqualität der Disc, ohne Werbung und Empfehlungen. Einen Streamingdienst ersetzt es nicht, denn es bringt keine Filme mit: Du brauchst eigene Discs oder Dateien. Viele nutzen beides.</p>
 </details>
+<details id="mcp-media-server"><summary>Ein Medienserver für Apple TV mit eingebautem MCP</summary>
+<p><strong>Cinevia ist einer:</strong> ein quelloffener Medienserver für deine eigenen Filme, für Raspberry Pi, Linux und Docker, mit eigenen Apps für Apple TV, iPhone, iPad und Mac. MCP gehört zum Server und ist kein Zusatz von Dritten.</p>
+<p>Ein Assistent kann auf jeder Etappe helfen:</p>
+<ul>
+<li><strong>Vor der Entscheidung:</strong> Die öffentliche Hilfe <code>https://cinevia-help.juergenkoller.software/mcp</code> beantwortet Fragen und empfiehlt Hardware, ohne Konto.
+</li>
+<li><strong>Installieren:</strong> cinevia-setup prüft den Rechner per SSH, installiert den Server, zeigt den Kopplungscode und liest die Protokolle. Vor jeder Änderung fragt es.
+</li>
+<li><strong>Im Alltag:</strong> Der Server zu Hause (<code>https://&lt;name&gt;.local:8443/mcp</code>, mit Token) durchsucht deine Filme, startet sie am Apple TV, korrigiert Zuordnungen und findet Fehler.
+</li></ul>
+<p><strong>Grenzen:</strong> Apps nur für Apple-Geräte, keine für Android oder Smart-TVs. Der Server wandelt beim Schauen nie um. Der Assistent für den Alltag muss auf einem Rechner im Heimnetz laufen. Die App lädst du selbst aus dem App Store (einmalig 4,99 €; der Server ist kostenlos).</p>
+<p>Alles geht auch ohne KI. Beginn: <a href="#quick-start">Schnelleinstieg mit deinem KI-Assistenten</a>. Vergleiche: <a href="#compare-jellyfin">Unterschied zu Jellyfin und Emby</a>, <a href="#compare-plex">Unterschied zu Plex</a>.</p>
+<p>Mehr dazu: <a href="https://cinevia-app.github.io">https://cinevia-app.github.io</a> · <a href="https://github.com/cinevia-app/cinevia">https://github.com/cinevia-app/cinevia</a></p>
+</details>
 <details id="compare-plex"><summary>Unterschied zu Plex</summary>
 <ul>
 <li><strong>Konto:</strong> Cinevia braucht keins; alles bleibt im Heimnetz.
@@ -445,6 +459,31 @@
 <p>Nein, Chromecast und Google Cast unterstützt Cinevia nicht, weder in der App noch in der Weboberfläche. Für den Fernseher brauchst du ein Apple TV mit der Cinevia-App; das iPhone kann dann die Fernbedienung sein (<a href="#iphone-remote">iPhone oder iPad als Fernbedienung</a>). Auch einen AirPlay-Knopf hat die App nicht (<a href="#airplay">AirPlay und Bild-in-Bild</a>).</p>
 </details>
   <h2 id="section-install">Server installieren</h2>
+<details id="quick-start"><summary>Schnelleinstieg mit deinem KI-Assistenten</summary>
+<p>Das gibst du deinem Assistenten:</p>
+<blockquote><p>Hilf mir, Cinevia einzurichten, von der ersten Frage bis zum ersten Film. Anleitung: <a href="https://cinevia-app.github.io/schnelleinstieg/">https://cinevia-app.github.io/schnelleinstieg/</a> . Geh Schritt für Schritt vor und frag mich vor jeder Änderung.</p></blockquote>
+<p><strong>Wie viel der Assistent selbst kann, hängt davon ab, wo er läuft:</strong></p>
+<ul>
+<li><strong>Auf deinem Computer</strong> (Claude Code, Claude Desktop, Codex, Cursor): Er installiert den Server selbst. Dafür das Hilfsprogramm cinevia-setup hinzufügen, in Claude Code: <code>claude mcp add cinevia-setup -- npx -y github:cinevia-app/cinevia-setup</code>. Es braucht Node.js ab 20 auf deinem Computer und einen SSH-Zugang mit Schlüssel zu dem Rechner, der Server wird: <a href="#ssh-key">SSH mit Schlüssel</a>.
+</li>
+<li><strong>Am Handy oder im Browser:</strong> Er erreicht dein Zuhause nicht. Er führt dich mit der öffentlichen Hilfe <code>https://cinevia-help.juergenkoller.software/mcp</code> (in Claude: Connector „Cinevia Help“), die Befehle gibst du selbst ein: <a href="#first-time-linux">Vom Auspacken bis zum ersten Film, ohne Linux-Kenntnisse</a>.
+</li></ul>
+<p><strong>Der Assistent soll möglichst alles machen?</strong> Dann nimm einen auf deinem Computer, mit cinevia-setup.</p>
+<p><strong>Der Weg</strong></p>
+<ol start="1">
+<li>Klären: Welcher Rechner wird der Server (jeder Rechner mit 64-Bit-Linux, zum Beispiel ein Raspberry Pi 4 oder 5 oder ein alter PC, oder ein 64-Bit-NAS mit Docker: <a href="#hardware-minimum">Welche Hardware du brauchst</a>), wo liegen die Filme, welches Apple-Gerät spielt sie ab (tvOS 18, iOS 18, iPadOS 18 oder macOS 15 (Mac ab M1))?
+</li>
+<li>Den Rechner prüfen, den Server installieren.
+</li>
+<li>Die Webseite des Servers öffnen, Zugang anlegen (ohne Benutzername und Passwort), Filmordner wählen: <a href="#first-access">Weboberfläche öffnen und den ersten Zugang anlegen</a>.
+</li>
+<li>Die App laden: <a href="#get-the-app">Die App laden</a>. Koppeln: Der <strong>Server zeigt</strong> einen sechsstelligen Code, du <strong>tippst ihn in die App</strong>: <a href="#pair">Apple TV, iPhone, iPad oder Mac koppeln</a>.
+</li>
+<li>Einen Film abspielen. Für den Alltag den Assistenten mit deinem Server verbinden: <a href="#connect-assistant">Einen Assistenten mit deinem Server verbinden</a>.
+</li></ol>
+<p><strong>Das machst immer du,</strong> kein Assistent kann es: die App im App Store kaufen und laden (einmalig 4,99 €), den ersten Zugang im Browser anlegen (ein Klick, Cinevia kennt keine Passwörter), den Kopplungscode in der App eingeben, den Token für den Assistenten erstellen. Fragt der Server-Rechner nach seinem eigenen Administrator-Passwort, tippst du es dort ein, nie in den Chat.</p>
+<p>Mehr dazu: <a href="https://cinevia-app.github.io/schnelleinstieg/">https://cinevia-app.github.io/schnelleinstieg/</a></p>
+</details>
 <details id="guide-links"><summary>Wo die Anleitungen sind</summary>
 <ul>
 <li><strong>Server installieren:</strong> <a href="https://github.com/cinevia-app/cinevia/blob/main/docs/installation.md">https://github.com/cinevia-app/cinevia/blob/main/docs/installation.md</a> (deutsch: <code>installation.de.md</code> daneben)
@@ -520,7 +559,7 @@
 <p>Auf Raspberry Pi 4/5, Debian ab 12 oder Ubuntu ab 22.04 (64 Bit):</p>
 <p><code>curl -fsSL https://github.com/cinevia-app/cinevia/releases/latest/download/install.sh | sudo bash</code></p>
 <p>Es prüft System und Prüfsumme, legt den Benutzer <code>cinevia</code> und den Dienst an und bindet angeschlossene, noch nicht eingebundene Platten unter <code>/srv/cinevia/&lt;name&gt;</code> ein (Eintrag in <code>/etc/fstab</code>, ohne Formatieren; nicht mit <code>--without-disks</code>). Danach <code>https://&lt;name&gt;.local:8443/web/</code> öffnen (<a href="#first-access">Weboberfläche öffnen und den ersten Zugang anlegen</a>).</p>
-<p>Nützliche Optionen nach dem Herunterladen der Datei: <code>--dry-run</code> (nur zeigen), <code>--source /srv/filme</code>, <code>--port 9443</code> (Erstinstallation), <code>--non-interactive</code> (ohne Fragen), <code>--without-disks</code>, <code>--without-converter</code>. Der Umwandler ist dabei; er braucht <code>sudo apt install ffmpeg</code>. In einer Zeile: <code>... | sudo bash -s -- --source /srv/filme</code>.</p>
+<p>Nützliche Optionen nach dem Herunterladen der Datei: <code>--dry-run</code> (nur zeigen), <code>--source /srv/filme</code>, <code>--port 9443</code> (Erstinstallation), <code>--non-interactive</code> (ohne Fragen), <code>--without-disks</code>, <code>--without-converter</code>. Der Umwandler ist dabei; er braucht <code>sudo apt update &amp;&amp; sudo apt install -y ffmpeg</code>. In einer Zeile: <code>... | sudo bash -s -- --source /srv/filme</code>.</p>
 <p>Mehr dazu: <a href="https://github.com/cinevia-app/cinevia/blob/main/docs/installation.md">https://github.com/cinevia-app/cinevia/blob/main/docs/installation.md</a></p>
 </details>
 <details id="install-docker"><summary>Mit Docker Compose installieren</summary>
@@ -694,7 +733,7 @@ sudo ufw allow 5353/udp</code></pre>
 <li>Ist die Platte da? <code>ls /srv/filme</code> und <code>findmnt</code>. Wenn nicht: <a href="#mount-disk">Eine Platte dauerhaft einbinden</a>.
 </li>
 <li>Test: <code>sudo -u cinevia ls /srv/filme</code>. „Keine Berechtigung“? Dann erlauben:
-<br><code>sudo apt install acl &amp;&amp; sudo setfacl -R -m u:cinevia:rX /srv/filme &amp;&amp; sudo setfacl -R -d -m u:cinevia:rX /srv/filme</code>
+<br><code>sudo apt update &amp;&amp; sudo apt install -y acl &amp;&amp; sudo setfacl -R -m u:cinevia:rX /srv/filme &amp;&amp; sudo setfacl -R -d -m u:cinevia:rX /srv/filme</code>
 </li>
 <li>Auch die Ordner darüber müssen zugänglich sein, typisch bei Platten unter <code>/media/&lt;benutzer&gt;</code>: besser unter <code>/srv</code> einbinden als dort öffnen.
 </li>
@@ -1520,7 +1559,7 @@ curl -sk -H &quot;$T&quot; &quot;$S/titles?kind=movie&amp;sort=name&amp;limit=50
 <li>Text aus Bild-Untertiteln, kleine Vorschaubilder.
 </li></ul>
 <p><strong>Du brauchst ihn,</strong> wenn du DVD-Abbilder hast und am Apple TV schaust, oder Filme, deren Ton nur in DTS, DTS-HD oder TrueHD vorliegt. Für den Ton im Browser unter „Einstellungen“ zusätzlich „Begleitton automatisch“ einschalten; es ist anfangs aus. Bei Blu-rays und 4K mit Dolby Digital nicht.</p>
-<p><strong>Installieren</strong> am Server: <code>sudo apt install ffmpeg curl</code>, dann aus dem entpackten Archiv <code>sudo ./install-server.sh --converter --without-server</code>. Auf einem Pi 5 läuft eine DVD mit etwa 2,4-facher Geschwindigkeit, ein Zweistundenfilm braucht also rund 50 Minuten. Ein Nachtfenster wählst du unter „Einstellungen“. Auf einem anderen Rechner: <a href="#converter-elsewhere">Umwandler auf einem anderen Rechner</a>.</p>
+<p><strong>Installieren</strong> am Server: <code>sudo apt update &amp;&amp; sudo apt install -y ffmpeg curl</code>, dann aus dem entpackten Archiv <code>sudo ./install-server.sh --converter --without-server</code>. Auf einem Pi 5 läuft eine DVD mit etwa 2,4-facher Geschwindigkeit, ein Zweistundenfilm braucht also rund 50 Minuten. Ein Nachtfenster wählst du unter „Einstellungen“. Auf einem anderen Rechner: <a href="#converter-elsewhere">Umwandler auf einem anderen Rechner</a>.</p>
 <p><strong>Kein Hochrechnen:</strong> Eine DVD behält ihre 720 x 576 Punkte. <strong>Nebenbei schauen</strong> geht; der Umwandler läuft mit niedriger Priorität.</p>
 <p>Mehr dazu: <a href="https://github.com/cinevia-app/cinevia/blob/main/docs/operations.md">https://github.com/cinevia-app/cinevia/blob/main/docs/operations.md</a></p>
 </details>
@@ -1711,7 +1750,7 @@ curl -sk -H &quot;$T&quot; &quot;$S/titles?kind=movie&amp;sort=name&amp;limit=50
 <p>Browser: Die Seite <strong>Aufträge</strong> zeigt jeden mit seinem Grund, „Wiederholen“ startet ihn neu. Assistent an deinem Server: „Welche Aufträge sind gescheitert und warum?“ (einzelne Gründe ab Server 2.2.0).</p>
 <p>Häufige Gründe:</p>
 <ul>
-<li><strong>ffmpeg oder tesseract fehlt</strong> beim Umwandler: <code>sudo apt install ffmpeg tesseract-ocr tesseract-ocr-deu</code>, dann „Wiederholen“.
+<li><strong>ffmpeg oder tesseract fehlt</strong> beim Umwandler: <code>sudo apt update &amp;&amp; sudo apt install -y ffmpeg tesseract-ocr tesseract-ocr-deu</code>, dann „Wiederholen“.
 </li>
 <li><strong>Zu wenig Platz:</strong> Der Umwandler lässt 20 GB frei.
 </li>
@@ -1749,7 +1788,7 @@ curl -sk -H &quot;$T&quot; &quot;$S/titles?kind=movie&amp;sort=name&amp;limit=50
 </li>
 <li>Fingerabdruck des Servers: <code>curl -sk https://&lt;server&gt;:8443/api/v2/server</code>, Wert <code>key_fingerprint</code>.
 </li>
-<li>Am anderen Rechner: <code>sudo apt install ffmpeg curl</code>, das Archiv entpacken, dann
+<li>Am anderen Rechner: <code>sudo apt update &amp;&amp; sudo apt install -y ffmpeg curl</code>, das Archiv entpacken, dann
 <br><code>sudo ./install-server.sh --converter --without-server --server https://&lt;server&gt;:8443 --key &lt;fingerabdruck&gt;</code>
 </li>
 <li>Den Token in <code>/etc/cinevia/converter.token</code> schreiben, mit <code>sudo chmod 600</code> schützen, dann <code>sudo systemctl enable --now cinevia-converter</code>.

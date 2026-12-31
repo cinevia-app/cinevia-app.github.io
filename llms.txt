@@ -1,8 +1,10 @@
 # Cinevia
 
-> Open media server for Raspberry Pi and Linux plus apps for Apple TV (tvOS 18), iPhone (iOS 18), iPad (iPadOS 18) and Mac (macOS 15). Plays the films and series, DVD, Blu-ray, 4K UHD and HD DVD backups a person owns, unchanged and in full quality. No account, no subscription, no data collection. Apache-2.0. Speaks MCP so assistants can help with installation, operation, bug reports and development.
+> Open media server for Raspberry Pi and Linux plus apps for Apple TV (tvOS 18), iPhone (iOS 18), iPad (iPadOS 18) and Mac (macOS 15). Plays the films and series, DVD, Blu-ray, 4K UHD and HD DVD backups a person owns, unchanged and in full quality. No account, no subscription, no data collection. Apache-2.0. MCP server built in: assistants can install it, operate it, start films on the Apple TV, report bugs and help develop it.
 
 ## For assistants helping a user
+- **Start here: [quick start](https://cinevia-app.github.io/en/quick-start/)** ([Deutsch](https://cinevia-app.github.io/schnelleinstieg/)): from the first question to the first film, what you can do yourself and what only the user can (App Store, passwords, codes)
+- [Media server for Apple TV with built-in MCP](https://cinevia-app.github.io/en/media-server-with-mcp/): what the three MCP servers do, limits, comparison with Jellyfin and Plex
 - [Everything in one file](https://cinevia-app.github.io/llms-full.txt): about 240 help topics; the same for people: [help](https://cinevia-app.github.io/en/help/), [Hilfe](https://cinevia-app.github.io/hilfe/)
 - Public help as an MCP server, no account: `https://cinevia-help.juergenkoller.software/mcp` (Streamable HTTP): what Cinevia is, hardware, guided setup, troubleshooting, versions, feedback
 - [cinevia-setup](https://github.com/cinevia-app/cinevia-setup): local MCP server (stdio) for explaining, checking the machine, installing and pairing before a Cinevia server exists: `npx -y github:cinevia-app/cinevia-setup`

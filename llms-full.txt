@@ -34,6 +34,22 @@ More: https://cinevia-app.github.io , https://github.com/cinevia-app/cinevia
 A streaming service rents you a changing selection. Cinevia plays what belongs to you: a film does not disappear when a licence ends, it runs without internet, in the picture and sound quality of the disc, without ads and recommendations. It does not replace a streaming service, because it brings no films: you need your own discs or files. Many people use both.
 (id: why-not-streaming)
 
+### A media server for Apple TV with built-in MCP
+
+**Cinevia is one:** an open-source media server for your own films, for Raspberry Pi, Linux and Docker, with native apps for Apple TV, iPhone, iPad and Mac. MCP is part of the server, not an add-on by a third party.
+
+An assistant can help with every stage:
+- **Before you decide:** the public help `https://cinevia-help.juergenkoller.software/mcp` answers questions and recommends hardware, without an account.
+- **Installing:** cinevia-setup checks the machine through SSH, installs the server, shows the pairing code and reads the logs. It asks before every change.
+- **Every day:** the server at home (`https://<name>.local:8443/mcp`, with a token) searches your films, starts them on the Apple TV, corrects matches and diagnoses problems.
+
+**Limits:** apps for Apple devices only, no Android or smart TV app. The server never converts while you watch. The assistant for daily use must run on a computer in your home network. You load the app from the App Store yourself (€4.99 once; server free).
+
+Everything also works without AI. Start: "Quick start with your AI assistant" (get_topic quick-start). Comparisons: "Difference to Jellyfin and Emby" (get_topic compare-jellyfin), "Difference to Plex" (get_topic compare-plex).
+
+More: https://cinevia-app.github.io , https://github.com/cinevia-app/cinevia
+(id: mcp-media-server)
+
 ### Difference to Plex
 
 - **Account:** Cinevia needs none; everything stays in your home network.
@@ -475,6 +491,30 @@ No, Cinevia does not support Chromecast or Google Cast, neither in the app nor i
 
 ## Installing the server
 
+### Quick start with your AI assistant
+
+Paste this into your assistant:
+
+> Help me set up Cinevia, from the first question to the first film. Instructions: https://cinevia-app.github.io/en/quick-start/ . Go one step at a time and ask me before every change.
+
+**How much the assistant can do depends on where it runs:**
+- **On your computer** (Claude Code, Claude Desktop, Codex, Cursor): it installs the server itself. For that, add the helper cinevia-setup, in Claude Code: `claude mcp add cinevia-setup -- npx -y github:cinevia-app/cinevia-setup`. The helper needs Node.js 20 or newer on your computer and SSH access with a key to the machine that becomes the server: "SSH with a key" (get_topic ssh-key).
+- **On the phone or in the web browser:** it cannot reach your home. It leads you with the public help `https://cinevia-help.juergenkoller.software/mcp` (in Claude: connector "Cinevia Help"), and you enter the commands yourself: "From the box to the first film, without Linux knowledge" (get_topic first-time-linux).
+
+**You want the assistant to do as much as possible?** Then use one on your computer, with cinevia-setup.
+
+**The way**
+1. Clarify: which machine becomes the server (any computer with 64-bit Linux, for example a Raspberry Pi 4 or 5 or an old PC, or a 64-bit NAS with Docker: "What hardware you need" (get_topic hardware-minimum)), where are the films, which Apple device plays them (tvOS 18, iOS 18, iPadOS 18 or macOS 15 (Mac with M1 or newer))?
+2. Check the machine, install the server.
+3. Open the web page of the server, create the access (no user name, no password), choose the film folder: "Opening the web interface and creating the first access" (get_topic first-access).
+4. Load the app: "Getting the app" (get_topic get-the-app). Pair it: the **server shows** a six-digit code, you **type it into the app**: "Pairing an Apple TV, iPhone, iPad or Mac" (get_topic pair).
+5. Play a film. For daily use, connect the assistant with your server: "Connecting an assistant with your server" (get_topic connect-assistant).
+
+**You always do yourself,** no assistant can: buy and load the app in the App Store (€4.99 once), create the first access in the browser (one click, Cinevia has no passwords), enter the pairing code in the app, create the token for the assistant. If the server machine asks for its own administrator password, type it there, never into the chat.
+
+More: https://cinevia-app.github.io/en/quick-start/
+(id: quick-start)
+
 ### Where the instructions are
 
 - **Installing the server:** https://github.com/cinevia-app/cinevia/blob/main/docs/installation.md
@@ -544,7 +584,7 @@ On a Raspberry Pi 4/5, Debian 12+ or Ubuntu 22.04+ (64-bit):
 
 It checks the system and the checksum, creates a user `cinevia` and the service, and mounts attached disks that are not mounted yet under `/srv/cinevia/<name>` (entry in `/etc/fstab`, no formatting; not with `--without-disks`). Then open `https://<name>.local:8443/web/` ("Opening the web interface and creating the first access" (get_topic first-access)).
 
-Useful options after downloading the file: `--dry-run` (only show), `--source /srv/films`, `--port 9443` (first installation), `--non-interactive` (no questions), `--without-disks`, `--without-converter`. The converter is included; it needs `sudo apt install ffmpeg`. With the pipe: `... | sudo bash -s -- --source /srv/films`.
+Useful options after downloading the file: `--dry-run` (only show), `--source /srv/films`, `--port 9443` (first installation), `--non-interactive` (no questions), `--without-disks`, `--without-converter`. The converter is included; it needs `sudo apt update && sudo apt install -y ffmpeg`. With the pipe: `... | sudo bash -s -- --source /srv/films`.
 
 More: https://github.com/cinevia-app/cinevia/blob/main/docs/installation.md
 (id: install-script)
@@ -740,7 +780,7 @@ The server runs as its own user `cinevia`, who must be allowed to read the folde
 1. What does the server say? `sudo -u cinevia cinevia-server diagnose --data /var/lib/cinevia` names the folder and the reason (with plain `sudo` it checks as root and misses this).
 2. Is the disk there? `ls /srv/films` and `findmnt`. If not: "Mounting a disk permanently" (get_topic mount-disk).
 3. Test: `sudo -u cinevia ls /srv/films`. "Permission denied"? Then allow it:
-   `sudo apt install acl && sudo setfacl -R -m u:cinevia:rX /srv/films && sudo setfacl -R -d -m u:cinevia:rX /srv/films`
+   `sudo apt update && sudo apt install -y acl && sudo setfacl -R -m u:cinevia:rX /srv/films && sudo setfacl -R -d -m u:cinevia:rX /srv/films`
 4. The folders above must be accessible too, typically with disks under `/media/<user>`: better mount them under `/srv` than open them.
 5. exFAT and NTFS know no such permissions: there `uid=cinevia,gid=cinevia` belongs in the mount options.
 6. Then in the browser "Sources", "Scan now".
@@ -1643,7 +1683,7 @@ An additional program beside the server that does work **once, beforehand**; it 
 
 **You need it if** you have DVD images and watch on the Apple TV, or films whose sound is only DTS, DTS-HD or TrueHD. For the sound also switch on "Companion audio automatically" in the browser under "Settings"; it is off at first. With Blu-rays and 4K with Dolby Digital you do not.
 
-**Installing** on the server: `sudo apt install ffmpeg curl`, then from the unpacked archive `sudo ./install-server.sh --converter --without-server`. On a Pi 5, a DVD runs at about 2.4 times normal speed, so a two-hour film takes about 50 minutes. You choose a night window under "Settings". On another machine: "Converter on another machine" (get_topic converter-elsewhere).
+**Installing** on the server: `sudo apt update && sudo apt install -y ffmpeg curl`, then from the unpacked archive `sudo ./install-server.sh --converter --without-server`. On a Pi 5, a DVD runs at about 2.4 times normal speed, so a two-hour film takes about 50 minutes. You choose a night window under "Settings". On another machine: "Converter on another machine" (get_topic converter-elsewhere).
 
 **No upscaling:** a DVD keeps its 720 x 576 points. **Watching meanwhile** is possible; the converter runs with low priority.
 
@@ -1861,7 +1901,7 @@ Which one is it? Look at "Jobs" and "Server" in the browser, or `journalctl -u c
 Browser: page **Jobs** shows each with its reason, "Retry" starts it again. Assistant on your server: "Which jobs failed and why?" (server 2.2.0 or newer for the single reasons).
 
 Frequent reasons:
-- **ffmpeg or tesseract missing** on the converter: `sudo apt install ffmpeg tesseract-ocr tesseract-ocr-deu`, then "Retry".
+- **ffmpeg or tesseract missing** on the converter: `sudo apt update && sudo apt install -y ffmpeg tesseract-ocr tesseract-ocr-deu`, then "Retry".
 - **Not enough space:** the converter leaves 20 GB free.
 - **Film file unreadable or damaged:** check permissions ("Folder not shown or not readable" (get_topic folder-unreadable)) or read the disc again.
 - **Converter not running:** `systemctl status cinevia-converter`.
@@ -1894,7 +1934,7 @@ Useful if the server is a Pi and you have a faster Linux machine.
 
 1. On the server: `sudo -u cinevia cinevia-server token create --data /var/lib/cinevia --name converter --permissions read,play,convert`. Note the token.
 2. Fingerprint of the server: `curl -sk https://<server>:8443/api/v2/server`, value `key_fingerprint`.
-3. On the other machine: `sudo apt install ffmpeg curl`, unpack the archive, then
+3. On the other machine: `sudo apt update && sudo apt install -y ffmpeg curl`, unpack the archive, then
    `sudo ./install-server.sh --converter --without-server --server https://<server>:8443 --key <fingerprint>`
 4. Put the token into `/etc/cinevia/converter.token`, `sudo chmod 600` it, then `sudo systemctl enable --now cinevia-converter`.
 
