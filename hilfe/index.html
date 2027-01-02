@@ -162,7 +162,7 @@
 <p>Mehr dazu: <a href="https://github.com/cinevia-app/cinevia">https://github.com/cinevia-app/cinevia</a></p>
 </details>
 <details id="languages"><summary>Sprachen</summary>
-<p>App, Weboberfläche und Assistenten-Werkzeuge gibt es auf <strong>Deutsch und Englisch</strong>. Die App folgt der Sprache des Geräts, die Weboberfläche hat oben einen Umschalter. Weitere Sprachen gibt es noch nicht. Tonspuren und Untertitel deiner Filme funktionieren in jeder Sprache.</p>
+<p>Die App spricht ab Version 1.2.0 <strong>alle 24 Amtssprachen der EU</strong>, darunter Deutsch, Englisch, Französisch, Spanisch, Italienisch und Polnisch; ältere Versionen nur Deutsch und Englisch. Sie folgt der Sprache des Geräts. Weboberfläche und Assistenten-Werkzeuge gibt es auf <strong>Deutsch und Englisch</strong>; die Weboberfläche hat oben einen Umschalter. Auch Beschreibungen und Genres der Filme kommen nur auf Deutsch oder Englisch. Tonspuren und Untertitel deiner Filme funktionieren in jeder Sprache.</p>
 </details>
 <details id="try-demo"><summary>Ausprobieren</summary>
 <p>Die App hat eine Demo, die keinen Server braucht, nur ein Apple-Gerät mit tvOS 18, iOS 18, iPadOS 18 oder macOS 15 (Mac ab M1): auf dem ersten Bildschirm <strong>Demo ansehen</strong> wählen. Sie zeigt erfundene Titel und kurze Testclips, auch in 4K HDR. Beenden in den Einstellungen mit „Demo beenden“. Eine eigene kostenlose Testversion gibt es nicht; die App kostet 4,99 €.</p>
@@ -1447,7 +1447,15 @@ curl -sk -H &quot;$T&quot; &quot;$S/titles?kind=movie&amp;sort=name&amp;limit=50
 <li><strong>In VLC richtig, in Cinevia falsch?</strong> Das wäre ein Fehler von uns. Bitte melde Titel, DVD oder MKV und Gerät (<a href="#report-bug">Einen Fehler melden</a>).
 </li></ol>
 </details>
+<details id="performance-check"><summary>Tempo von Platte, Server, Netz und Gerät prüfen</summary>
+<p><strong>Ab Server 2.4.0 und App 1.2.0:</strong> in der App Einstellungen, <strong>Leistung</strong>, <strong>Leistung prüfen …</strong>, <strong>Prüfung starten</strong>. Das dauert etwa eine Minute, geht nur zu Hause und nur, wenn kein Film läuft.</p>
+<p>Gemessen werden Festplatten, Server, Netz und dieses Gerät, nacheinander und zusammen mit einem Film aus deiner Mediathek. Du siehst, ob DVD, Blu-ray und 4K flüssig laufen, welcher Teil bremst und was hilft. Prüfe auf dem Gerät, das ruckelt, und dort, wo es steht.</p>
+<p><strong>Wiedergabe-Mitschrift:</strong> Jede Wiedergabe hinterlässt eine kurze Notiz auf deinem Server: Stocker mit Ursache und den Sekunden davor. Das zeigt, was eine einzelne Messung verpasst. Ab Werk an, 30 Tage aufbewahrt, nur auf deinem eigenen Server; der Schalter ist auf derselben Seite.</p>
+<p><strong>Export:</strong> PDF, Bild, Excel, Webseite, Text, JSON, CSV oder alles als ZIP. Am Apple TV erscheint ein QR-Code; das Handy holt die Dateien im selben Netz, solange die Seite offen ist. Für ein Forum oder unseren Support <strong>Namen weglassen</strong> einschalten.</p>
+<p>Ein Assistent, der mit deinem Server verbunden ist, liest die Ergebnisse (<code>read_performance</code>), kann aber keine Prüfung starten.</p>
+</details>
 <details id="stutter"><summary>Ein Film ruckelt</summary>
+<p><strong>Zuerst, ab Server 2.4.0 und App 1.2.0:</strong> die App die Ursache finden lassen, Einstellungen, <strong>Leistung</strong> (<a href="#performance-check">Tempo von Platte, Server, Netz und Gerät prüfen</a>).</p>
 <p><strong>Leichtes, gleichmäßiges Ruckeln bei Kameraschwenks:</strong> Der Fernseher läuft mit 60 Hz, der Film hat 24 Bilder. Apple TV: Einstellungen, Video und Audio, <strong>Inhalt anpassen</strong>, „Bildrate anpassen“ und „Dynamikbereich anpassen“ einschalten. In der App: Einstellungen, Wiedergabe, „Bildrate anpassen“. Der Player erklärt es unter „Warum 60 Hz?“.</p>
 <p><strong>Hält zum Laden an:</strong> Das Netz ist zu langsam. Server und Apple TV per Kabel; zum Testen eine Blu-ray statt 4K spielen (<a href="#wifi-or-cable">WLAN oder Kabel</a>). Nur an einer Stelle? Dann ist die Datei dort vielleicht beschädigt; solche Stellen findet der Server selbst.</p>
 <p><strong>Nur ein Film, durchgehend:</strong> Format und Bilder pro Sekunde (Filmseite) notieren und melden (<a href="#report-bug">Einen Fehler melden</a>).</p>
@@ -1903,7 +1911,20 @@ curl -sk -H &quot;$T&quot; &quot;$S/titles?kind=movie&amp;sort=name&amp;limit=50
 <p>Filme über der Grenze werden nicht gezeigt; direkt geöffnet sind sie gesperrt. Bei der Gerätegrenze öffnet „Mit PIN freigeben“ einen Film bis zum Neustart der App. Ist beides gesetzt, gilt die strengere. Nach 5 falschen PINs wartet das Gerät 60 Sekunden, dann immer länger; ein Profil ist 15 Minuten gesperrt.</p>
 <p>Die Freigabe ist nur die deutsche FSK aus Wikidata; <strong>amerikanische und andere Angaben (PG, R) werden nicht umgerechnet</strong>, und von Hand lässt sie sich nicht setzen. Im Kinderbereich kannst du stattdessen einzelne Filme und Serien freigeben oder ausblenden. Filme ohne FSK-Angabe sind ausgeblendet, außer du erlaubst sie: im Kinderbereich einzeln („Titel ohne Altersangabe“), am Gerät mit „Titel ohne Freigabe zeigen“, für ein Profil mit <code>show_without_fsk</code>. Sieh einmal nach, was angezeigt wird, bevor du dich darauf verlässt. Weboberfläche und andere Apps sperrt die Geräteeinstellung nicht.</p>
 <p><strong>Nur bestimmte Filme:</strong> im Kinderbereich beim Kind „Sichtbar“ auf „Nur was ich freigebe“ stellen, dann auf der Seite jedes Films oder jeder Serie <strong>Für Kinder</strong> wählen. Ältere Fassungen können das nicht. <strong>Nicht möglich:</strong> nach Genre sperren (alle Horrorfilme).</p>
-<p><strong>Feste Fernsehzeiten</strong> (nichts nach 19 Uhr) gibt es in Cinevia nicht. Auf iPhone, iPad und Mac kann das Apples Bildschirmzeit; der Apple TV hat so einen Zeitplan nicht.</p>
+<p><strong>Feste Fernsehzeiten und eine Menge am Tag</strong> (nichts nach 19 Uhr, zwei Folgen am Tag): im Kinderbereich, ab Server 2.4.0 und App 1.2.0 (<a href="#time-rules">Zeitregeln für Kinder</a>).</p>
+</details>
+<details id="time-rules"><summary>Zeitregeln für Kinder</summary>
+<p><strong>Ja, ab Server 2.4.0 und App 1.2.0,</strong> je Kind und ab Werk aus: in der App Einstellungen, <strong>Kinder</strong>, das Kind wählen, <strong>Zeitregeln</strong>.</p>
+<ul>
+<li><strong>Am Tag:</strong> Filme und Folgen oder Minuten. <strong>Ab, Bis:</strong> die Uhrzeiten, in denen Schauen geht. Beides getrennt für Schultage und Wochenende.
+</li>
+<li><strong>Nie mitten in der Szene:</strong> Eine Folge läuft zu Ende, ein Film bis zum Kapitelende, höchstens 15 Minuten länger. Am nächsten Tag geht der Film dort weiter.
+</li>
+<li><strong>Ausnahme für heute:</strong> auf dem Gerät des Kindes Einstellungen, <strong>Für Eltern</strong>, Eltern-PIN: 30 Minuten mehr, 1 Folge mehr, heute ohne Limit oder zusammen schauen, ohne dass es zählt.
+</li></ul>
+<p>Gezählt wird über alle Geräte des Kindes, aber nur in Cinevia; andere Apps sind nicht begrenzt. Auf iPhone, iPad und Mac kann das Apples Bildschirmzeit. Cinevia führt dafür keine Liste, was das Kind geschaut hat, nur was heute verbraucht ist.</p>
+<p><strong>Dein eigenes Profil auf demselben Gerät:</strong> Mit <strong>PIN bei jedem Start</strong> (Einstellungen, Kinder) öffnet es nur mit der Eltern-PIN.</p>
+<p>Ältere Fassungen haben keine Zeitregeln. Zuerst das Kind einrichten: <a href="#child-profile">Ein Kinderprofil anlegen</a>.</p>
 </details>
 <details id="child-profile"><summary>Ein Kinderprofil anlegen</summary>
 <p><strong>Ab Server 2.3.0 und App 1.1.0:</strong> in der App Einstellungen, <strong>Kinder</strong>. Name und Alter eingeben, eine Eltern-PIN mit 4 bis 8 Ziffern wählen und „Auf diesem Gerät als … starten“. Das Kind sieht dann nur die Mediathek mit Titeln für sein Alter, keine Einstellungen. Zurück für dich: Reiter Einstellungen, <strong>Für Eltern</strong>, PIN. Auch die Weboberfläche hält sich daran.</p>

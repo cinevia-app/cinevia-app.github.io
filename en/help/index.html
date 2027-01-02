@@ -162,7 +162,7 @@
 <p>More: <a href="https://github.com/cinevia-app/cinevia">https://github.com/cinevia-app/cinevia</a></p>
 </details>
 <details id="languages"><summary>Languages</summary>
-<p>App, web interface and assistant tools are available in <strong>English and German</strong>. The app follows the language of the device; the web interface has a switch at the top. Other languages do not exist yet. Audio tracks and subtitles of your films work in every language.</p>
+<p>From version 1.2.0 the app speaks <strong>all 24 official languages of the EU</strong>, among them English, German, French, Spanish, Italian and Polish; older versions only English and German. It follows the language of the device. Web interface and assistant tools are available in <strong>English and German</strong>; the web interface has a switch at the top. Descriptions and genres of the films also come in German or English only. Audio tracks and subtitles of your films work in every language.</p>
 </details>
 <details id="try-demo"><summary>Trying it out</summary>
 <p>The app has a demo that needs no server, only an Apple device with tvOS 18, iOS 18, iPadOS 18 or macOS 15 (Mac with M1 or newer): on the first screen choose <strong>View Demo</strong>. It shows invented titles and short test clips, also in 4K HDR. End it in Settings, &quot;End Demo&quot;. There is no separate free trial version; the app costs €4.99.</p>
@@ -1447,7 +1447,15 @@ curl -sk -H &quot;$T&quot; &quot;$S/titles?kind=movie&amp;sort=name&amp;limit=50
 <li><strong>Right in VLC, wrong in Cinevia?</strong> That would be a fault of ours. Please report title, DVD or MKV, and device (<a href="#report-bug">Reporting a bug</a>).
 </li></ol>
 </details>
+<details id="performance-check"><summary>Checking the speed of disk, server, network and device</summary>
+<p><strong>From server 2.4.0 and app 1.2.0:</strong> in the app Settings, <strong>Performance</strong>, <strong>Check Performance …</strong>, <strong>Start Check</strong>. It takes about a minute, works only at home and only while no film is playing.</p>
+<p>It measures disks, server, network and this device, one after the other and together with a film from your library. You see whether DVD, Blu-ray and 4K play smoothly, which part slows things down, and what helps. Do it on the device that stutters, at the place where it stands.</p>
+<p><strong>Playback log:</strong> every playback leaves a short note on your server: stalls with their cause and the seconds before. That shows what a single measurement misses. On by default, kept for 30 days, only on your own server; the switch is on the same page.</p>
+<p><strong>Export:</strong> PDF, picture, Excel, web page, text, JSON, CSV or everything as ZIP. On Apple TV a QR code appears; the phone fetches the files in the same network while the page is open. For a forum or our support switch on <strong>Leave Out Names</strong>.</p>
+<p>An assistant connected with your server reads the results (<code>read_performance</code>), but cannot start a check.</p>
+</details>
 <details id="stutter"><summary>A film stutters</summary>
+<p><strong>First, from server 2.4.0 and app 1.2.0:</strong> let the app find the cause, Settings, <strong>Performance</strong> (<a href="#performance-check">Checking the speed of disk, server, network and device</a>).</p>
 <p><strong>Slight, regular judder in camera pans:</strong> the TV runs at 60 Hz and the film has 24 pictures. Apple TV: Settings, Video and Audio, <strong>Match Content</strong>, switch on &quot;Match Frame Rate&quot; and &quot;Match Dynamic Range&quot;. In the app: Settings, Playback, &quot;Match Frame Rate&quot;. The player explains it under &quot;Why 60 Hz?&quot;.</p>
 <p><strong>Stops to load:</strong> the network is too slow. Server and Apple TV by cable; for testing play a Blu-ray instead of 4K (<a href="#wifi-or-cable">Wi-Fi or cable</a>). Does it stop only at one spot? Then the file may be damaged there; the server finds such places itself.</p>
 <p><strong>Only one film, throughout:</strong> note format and pictures per second (film page) and report it (<a href="#report-bug">Reporting a bug</a>).</p>
@@ -1903,7 +1911,20 @@ curl -sk -H &quot;$T&quot; &quot;$S/titles?kind=movie&amp;sort=name&amp;limit=50
 <p>Films above the limit are not shown; opened directly they are locked. With the device limit, &quot;Unlock with PIN&quot; opens a film until the app is restarted. If both are set, the stricter one applies. After 5 wrong PINs the device waits 60 seconds, then longer and longer; a profile is locked for 15 minutes.</p>
 <p>The rating is only the German FSK from Wikidata; <strong>American and other ratings (PG, R) are not converted</strong>, and it cannot be entered by hand. In the kids area you can release or hide single films and shows instead. Films without an FSK rating are hidden unless you allow them: in the kids area one by one (&quot;Titles Without a Rating&quot;), on the device with &quot;Show titles without a rating&quot;, for a profile with <code>show_without_fsk</code>. Check once what is shown before you rely on it. The web interface and other apps are not blocked by the device setting.</p>
 <p><strong>Only certain films:</strong> in the kids area set the child's &quot;Visible&quot; to &quot;Only What I Release&quot;, then choose <strong>For Kids</strong> on the page of each film or show. Older versions cannot do that. <strong>Not possible:</strong> blocking by genre (all horror films).</p>
-<p><strong>Fixed viewing times</strong> (nothing after 7 pm) do not exist in Cinevia. On iPhone, iPad and Mac Apple's Screen Time can do it; Apple TV has no such schedule.</p>
+<p><strong>Viewing times and an amount per day</strong> (nothing after 7 pm, two episodes a day): in the kids area, from server 2.4.0 and app 1.2.0 (<a href="#time-rules">Time rules for children</a>).</p>
+</details>
+<details id="time-rules"><summary>Time rules for children</summary>
+<p><strong>Yes, from server 2.4.0 and app 1.2.0,</strong> per child and off by default: in the app Settings, <strong>Kids</strong>, choose the child, <strong>Time Rules</strong>.</p>
+<ul>
+<li><strong>Per day:</strong> films and episodes, or minutes. <strong>From, Until:</strong> the hours in which watching is allowed. Both separately for school days and the weekend.
+</li>
+<li><strong>Never in the middle of a scene:</strong> an episode runs to its end, a film to the end of the chapter, at most 15 minutes longer. The film goes on there the next day.
+</li>
+<li><strong>An exception for today:</strong> on the child's device Settings, <strong>For Parents</strong>, parent PIN: 30 more minutes, one more episode, no limit today, or watching together without counting.
+</li></ul>
+<p>It counts over all devices of the child, but only in Cinevia; other apps are not limited. On iPhone, iPad and Mac Apple's Screen Time can do that. Cinevia keeps no list of what the child watched for it, only what is used up today.</p>
+<p><strong>Your own profile on the same device:</strong> with <strong>PIN at Every Start</strong> (Settings, Kids) it opens only with the parent PIN.</p>
+<p>Older versions have no time rules. First set up the child: <a href="#child-profile">Creating a child's profile</a>.</p>
 </details>
 <details id="child-profile"><summary>Creating a child's profile</summary>
 <p><strong>From server 2.3.0 and app 1.1.0:</strong> in the app Settings, <strong>Kids</strong>. Enter name and age, choose a parent PIN of 4 to 8 digits, and &quot;Start as … on This Device&quot;. The child then sees only the library with titles for its age, no settings. Back for you: the Settings tab, <strong>For Parents</strong>, PIN. The web interface respects it too.</p>
